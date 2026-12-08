@@ -1,0 +1,8 @@
+<svg width="231" height="48" viewBox="0 0 231 48" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="title">
+  <title id="title">Engaz Payment</title>
+  <rect width="48" height="48" rx="12" fill="#4653FF"/>
+  <path d="M24 6c-7.7 7.5-11.2 15.9-8.6 25.4L24 42l8.6-10.6C35.2 21.9 31.7 13.5 24 6Z" fill="white"/>
+  <path d="M24 16c-3.7 4.2-5.6 8.8-4.6 14.2L24 36l4.6-5.8C29.6 24.8 27.7 20.2 24 16Z" fill="#4653FF"/>
+  <path d="m24 32 6.5 6.2-6.5 6.4-6.5-6.4L24 32Z" fill="#FF6A00"/>
+  <text x="62" y="31" fill="white" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700">Engaz Payment</text>
+</svg>

@@ -1,0 +1,10 @@
+{
+  "source_subdomain": "company-a",
+  "external_reference": "CRM-ORDER-1001",
+  "amount": "2500.00",
+  "currency": "EGP",
+  "description": "CRM payment",
+  "metadata": {
+    "source": "crm"
+  }
+}

@@ -1,0 +1,13 @@
+.git
+.github
+.aws
+.codex
+.agents
+node_modules
+vendor
+storage/logs/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+docker-compose*.yml
+.env

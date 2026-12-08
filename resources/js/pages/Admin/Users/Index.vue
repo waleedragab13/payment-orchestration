@@ -1,0 +1,12 @@
+<script setup lang="ts">
+import { router, Link } from '@inertiajs/vue3'
+import AdminLayout from '@/components/layout/AdminLayout.vue'
+import PageHeader from '@/components/app/PageHeader.vue'
+import FlashMessage from '@/components/app/FlashMessage.vue'
+import EmptyState from '@/components/app/EmptyState.vue'
+
+defineProps<{ users: { data: Array<{ id: number; name: string; email: string; is_active: boolean }>; links: Array<{ url: string | null; label: string; active: boolean }> } }>()
+const toggle = (id: number) => router.post(`/admin/users/${id}/toggle`)
+</script>
+
+<template><AdminLayout><PageHeader title="Users" description="Manage human dashboard accounts, product access, roles, and permissions." action-href="/admin/users/create" action-label="Create user" /><FlashMessage /><div v-if="users.data.length" class="overflow-hidden rounded-xl border border-gray-200 bg-white dark:border-gray-800 dark:bg-white/3"><div class="overflow-x-auto"><table class="w-full min-w-180 text-left text-sm"><thead class="border-b border-gray-200 bg-gray-50 text-xs uppercase text-gray-500 dark:border-gray-800 dark:bg-white/5"><tr><th class="px-6 py-4">User</th><th class="px-6 py-4">Status</th><th class="px-6 py-4 text-right">Actions</th></tr></thead><tbody><tr v-for="user in users.data" :key="user.id" class="border-b border-gray-100 last:border-0 dark:border-gray-800"><td class="px-6 py-4"><p class="font-medium text-gray-900 dark:text-white/90">{{ user.name }}</p><p class="text-gray-500">{{ user.email }}</p></td><td class="px-6 py-4"><span :class="user.is_active ? 'text-green-600' : 'text-red-600'">{{ user.is_active ? 'Active' : 'Disabled' }}</span></td><td class="px-6 py-4 text-right"><Link :href="`/admin/users/${user.id}/access`" class="mr-4 text-brand-500">Access</Link><Link :href="`/admin/users/${user.id}/edit`" class="mr-4 text-brand-500">Edit</Link><button class="text-sm text-red-600" @click="toggle(user.id)">{{ user.is_active ? 'Disable' : 'Enable' }}</button></td></tr></tbody></table></div><div class="flex gap-2 border-t border-gray-200 p-4 dark:border-gray-800"><Link v-for="link in users.links" :key="link.label" :href="link.url ?? '#'" :class="['rounded px-3 py-1 text-xs', link.active ? 'bg-brand-500 text-white' : 'border border-gray-200 text-gray-600 dark:border-gray-700 dark:text-gray-300']" v-html="link.label" /></div></div><EmptyState v-else title="No users" description="Create the first dashboard user to begin." /></AdminLayout></template>

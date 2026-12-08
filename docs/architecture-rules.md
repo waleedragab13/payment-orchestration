@@ -49,7 +49,7 @@ Never hold a database transaction open while waiting for a remote gateway. Persi
 
 ## Money policy
 
-Persist money as `DECIMAL(19,4)`. Never use PHP floating-point arithmetic. Use an immutable Money value object containing an exact decimal amount and ISO currency code. Validate precision, apply only explicit rounding, and keep gateway-specific formatting in adapters.
+Persist money as `DECIMAL(19,4)` decimal strings with ISO `CHAR(3)` currency codes. Never use PHP floating-point arithmetic. Use an immutable Money value object containing an exact decimal amount, currency code, and minor-unit metadata. Validate precision against the currency and keep gateway-specific minor-unit formatting in adapters.
 
 ## Required design record before each module
 

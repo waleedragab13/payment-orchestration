@@ -1,0 +1,75 @@
+<?php
+
+use Laravel\Fortify\Features;
+
+return [
+    'guard' => 'web',
+    'middleware' => ['web'],
+    'auth_middleware' => 'auth',
+    'passwords' => 'users',
+    'username' => 'email',
+    'email' => 'email',
+    'views' => true,
+    'home' => '/dashboard',
+    'prefix' => '',
+    'domain' => null,
+    'lowercase_usernames' => false,
+    'limiters' => [
+        'login' => 'login',
+        'two-factor' => null,
+        'passkeys' => null,
+    ],
+    'paths' => [
+        'login' => 'login',
+        'logout' => 'logout',
+        'password' => [
+            'request' => 'forgot-password',
+            'reset' => 'reset-password',
+            'email' => 'forgot-password',
+            'update' => 'reset-password',
+            'confirm' => 'user/confirm-password',
+            'confirmation' => 'user/confirmed-password',
+        ],
+        'register' => null,
+        'verification' => [
+            'notice' => 'email/verify',
+            'verify' => 'email/verify',
+            'send' => 'email/verification-notification',
+        ],
+        'user-profile-information' => ['update' => 'user/profile-information'],
+        'user-password' => ['update' => 'user/password'],
+        'two-factor' => [
+            'login' => 'two-factor-challenge',
+            'enable' => 'user/two-factor-authentication',
+            'confirm' => 'user/confirmed-two-factor-authentication',
+            'disable' => 'user/two-factor-authentication',
+            'qr-code' => 'user/two-factor-qr-code',
+            'secret-key' => 'user/two-factor-secret-key',
+            'recovery-codes' => 'user/two-factor-recovery-codes',
+        ],
+        'passkey' => [
+            'login-options' => 'passkey/login/options',
+            'login' => 'passkey/login',
+            'confirm-options' => 'passkey/confirm/options',
+            'confirm' => 'passkey/confirm',
+            'registration-options' => 'user/passkeys/options',
+            'store' => 'user/passkeys',
+            'destroy' => 'user/passkeys/{passkey}',
+        ],
+    ],
+    'redirects' => [
+        'login' => '/dashboard',
+        'logout' => '/',
+        'password-confirmation' => '/dashboard',
+        'register' => '/dashboard',
+        'email-verification' => '/dashboard',
+        'password-reset' => '/login',
+    ],
+    'features' => [
+        Features::resetPasswords(),
+        Features::emailVerification(),
+        Features::updateProfileInformation(),
+        Features::updatePasswords(),
+        Features::twoFactorAuthentication(['confirm' => true]),
+    ],
+];

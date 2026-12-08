@@ -1,0 +1,2 @@
+@extends('layouts.admin')
+@section('content')<h1>Dashboard</h1><p class="muted">Choose an active product context before product-scoped administration.</p><p><a href="{{ route('admin.context.index') }}">Switch product context</a></p><h2>Accessible products</h2><ul>@forelse($products as $product)<li><a href="{{ route('admin.context.index') }}">{{ $product->name }}</a> <span class="muted">({{ $product->code }})</span></li>@empty<li>No active product membership.</li>@endforelse</ul>@endsection

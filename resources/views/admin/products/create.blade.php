@@ -1,0 +1,2 @@
+@extends('layouts.admin')
+@section('content')<h1>Create product</h1><form method="POST" action="{{ route('admin.products.store') }}">@csrf<label>Name<input name="name" value="{{ old('name') }}" required></label><label>Code<input name="code" value="{{ old('code') }}" required></label><label>Description<textarea name="description">{{ old('description') }}</textarea></label><button type="submit">Create</button></form>@endsection

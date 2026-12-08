@@ -1,0 +1,9 @@
+{
+  "event": "payment.succeeded",
+  "payment_intent_id": "01JTESTPAYMENTINTENT0000000000",
+  "external_reference": "CRM-ORDER-1001",
+  "status": "succeeded",
+  "amount": "2500.00",
+  "currency": "EGP",
+  "signature": "test-only-signature"
+}

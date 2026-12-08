@@ -1,0 +1,2 @@
+@extends('layouts.admin')
+@section('content')<h1>Edit product</h1><form method="POST" action="{{ route('admin.products.update', $product) }}">@csrf @method('PUT')<label>Name<input name="name" value="{{ $product->name }}" required></label><label>Code<input name="code" value="{{ $product->code }}" required></label><label>Description<textarea name="description">{{ $product->description }}</textarea></label><button type="submit">Save</button></form>@endsection

@@ -13,7 +13,7 @@ This is the Milestone 1 conceptual inventory. It is intentionally not a migratio
 ## Products and integrations
 
 - **Product** — independent client product with public ULID, unique code, lifecycle status, callback policy, metadata, and webhook signing configuration.
-- **ProductCompany** — product-owned external company keyed by `(product_id, external_company_id)`.
+- **Source business identity** — product-system-owned business identity carried by `(product_id, source_subdomain)`; Payment stores the source identifier on each intent and does not own a company registry.
 - **OAuthClient** — machine-to-machine client linked to exactly one authorized product scope; secret material is shown once and then stored/revoked securely.
 
 ## Currencies and gateways
@@ -54,4 +54,4 @@ This is the Milestone 1 conceptual inventory. It is intentionally not a migratio
 
 ## Money rules
 
-Money is represented as a decimal string plus an ISO code. A value object validates scale and storage bounds, requires matching currencies for arithmetic, and applies only an explicit rounding policy. No domain object casts monetary values to `float`.
+Money is represented as an exact decimal string plus an ISO code and currency minor-unit metadata. The value object validates scale and `DECIMAL(19,4)` storage bounds, uses BCMath for arithmetic/comparison, and never casts monetary values to `float`.

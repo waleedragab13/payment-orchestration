@@ -1,0 +1,2 @@
+@extends('layouts.admin')
+@section('content')<h1>Edit user</h1><form method="POST" action="{{ route('admin.users.update', $user) }}">@csrf @method('PUT')<input name="name" value="{{ $user->name }}" required><input type="email" name="email" value="{{ $user->email }}" required><input type="password" name="password" placeholder="Leave blank to keep password"><input type="password" name="password_confirmation" placeholder="Confirm new password"><button type="submit">Save</button></form>@endsection

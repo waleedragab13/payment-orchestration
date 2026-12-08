@@ -22,11 +22,11 @@ Pricing engines, plans, packages, subscriptions, trials, subscription contracts,
 ## Business invariants
 
 1. A payment belongs to the product identified by authenticated credentials, not a caller-supplied product ID.
-2. A product company is unique by `(product_id, external_company_id)`.
+2. A source business identity is scoped by `(product_id, source_subdomain)`; Payment receives this identifier from the product system and does not maintain a separate company registry.
 3. A payment request requires an `Idempotency-Key`; the same key and payload cannot create two payment intents.
 4. Reusing an idempotency key with a different request fingerprint is rejected.
 5. Amounts are exact decimal strings and are never converted through floating point.
-6. `DECIMAL(19,4)` is a storage limit. Unsupported currency precision is rejected, never silently rounded.
+6. Persisted payment amounts use `DECIMAL(19,4)` decimal strings. Unsupported currency precision or storage bounds are rejected, never silently rounded.
 7. A gateway account must be authorized for the product, currency, environment, and requested capability.
 8. A confirmed payment has an immutable capture/financial transaction.
 9. Refunds reference a successful transaction and cannot exceed the refundable balance, including concurrent requests.

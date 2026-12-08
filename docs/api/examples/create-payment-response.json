@@ -1,0 +1,14 @@
+{
+  "success": true,
+  "message": "Payment intent created.",
+  "data": {
+    "public_id": "01JTESTPAYMENTINTENT0000000000",
+    "source_subdomain": "company-a",
+    "external_reference": "CRM-ORDER-1001",
+    "amount": "2500.00",
+    "currency": "EGP",
+    "status": "created"
+  },
+  "errors": null,
+  "request_id": "test-request-id"
+}

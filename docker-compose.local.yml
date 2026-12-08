@@ -1,0 +1,74 @@
+name: engaz-payment-local
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+    working_dir: /var/www/html
+    volumes:
+      - .:/var/www/html
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "true"
+      APP_URL: http://engaz.payment:18080
+      DB_CONNECTION: mysql
+      DB_HOST: database
+      DB_PORT: 3306
+      DB_DATABASE: engaz_payment
+      DB_USERNAME: engaz_payment
+      DB_PASSWORD: engaz_payment_local
+      SESSION_DRIVER: database
+      CACHE_STORE: redis
+      QUEUE_CONNECTION: database
+      REDIS_CLIENT: phpredis
+      REDIS_HOST: redis
+      REDIS_PORT: 6379
+      MAIL_MAILER: log
+      INTEGRATION_PLAYGROUND_ENABLED: "true"
+      INTEGRATION_PLAYGROUND_BASE_URL: http://web
+      PAYTABS_WEBHOOK_URL: ${PAYTABS_WEBHOOK_URL:-}
+      PAYTABS_REDIRECTION_URL: ${PAYTABS_REDIRECTION_URL:-}
+    depends_on:
+      database:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  web:
+    image: nginx:1.27-alpine
+    ports:
+      - "18080:80"
+    volumes:
+      - .:/var/www/html:ro
+      - ./docker/nginx/default.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - app
+
+  database:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: engaz_payment
+      MYSQL_USER: engaz_payment
+      MYSQL_PASSWORD: engaz_payment_local
+      MYSQL_ROOT_PASSWORD: engaz_payment_local_root
+    ports:
+      - "13306:3306"
+    volumes:
+      - engaz_payment_local_mysql:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -pengaz_payment_local_root --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "16379:6379"
+    volumes:
+      - engaz_payment_local_redis:/data
+
+volumes:
+  engaz_payment_local_mysql:
+  engaz_payment_local_redis:

@@ -1,0 +1,2 @@
+@extends('layouts.admin')
+@section('content')<h1>Create user</h1><form method="POST" action="{{ route('admin.users.store') }}">@csrf<input name="name" placeholder="Name" required><input type="email" name="email" placeholder="Email" required><input type="password" name="password" placeholder="Password (12+ characters)" required><input type="password" name="password_confirmation" placeholder="Confirm password" required><button type="submit">Create</button></form>@endsection

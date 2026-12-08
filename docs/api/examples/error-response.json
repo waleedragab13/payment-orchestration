@@ -1,0 +1,9 @@
+{
+  "success": false,
+  "message": "The request could not be processed.",
+  "data": null,
+  "errors": {
+    "field": ["Validation failed."]
+  },
+  "request_id": "test-request-id"
+}

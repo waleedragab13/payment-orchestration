@@ -1,0 +1,13 @@
+{
+  "success": true,
+  "message": "Payment intent retrieved.",
+  "data": {
+    "public_id": "01JTESTPAYMENTINTENT0000000000",
+    "status": "succeeded",
+    "amount": "2500.00",
+    "currency": "EGP",
+    "external_reference": "CRM-ORDER-1001"
+  },
+  "errors": null,
+  "request_id": "test-request-id"
+}

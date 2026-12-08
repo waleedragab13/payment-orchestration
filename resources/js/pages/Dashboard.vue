@@ -1,0 +1,11 @@
+<script setup lang="ts">
+import { Link } from '@inertiajs/vue3'
+import AdminLayout from '@/components/layout/AdminLayout.vue'
+import PageHeader from '@/components/app/PageHeader.vue'
+import FlashMessage from '@/components/app/FlashMessage.vue'
+import EmptyState from '@/components/app/EmptyState.vue'
+
+defineProps<{ products: Array<{ id: number; name: string; code: string; status: string }>; metrics: { pending_payments: number; stale_attempts: number; failed_webhooks: number; failed_deliveries: number; unresolved_reconciliation: number } }>()
+</script>
+
+<template><AdminLayout><PageHeader title="Dashboard overview" description="A secure control centre for Engaz product integrations." /><FlashMessage /><div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-5"><div v-for="card in [{ label: 'Pending payments', value: metrics.pending_payments }, { label: 'Stale attempts', value: metrics.stale_attempts }, { label: 'Failed webhooks', value: metrics.failed_webhooks }, { label: 'Failed deliveries', value: metrics.failed_deliveries }, { label: 'Unresolved reconciliation', value: metrics.unresolved_reconciliation }]" :key="card.label" class="rounded-xl border border-gray-200 bg-white p-5 dark:border-gray-800 dark:bg-white/3"><p class="text-sm text-gray-500">{{ card.label }}</p><p class="mt-3 text-2xl font-semibold text-gray-900 dark:text-white/90">{{ card.value }}</p></div></div><div class="mt-6 rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-white/3"><h2 class="text-lg font-semibold text-gray-900 dark:text-white/90">Your products</h2><div v-if="products.length" class="mt-4 grid gap-3 sm:grid-cols-2"><Link v-for="product in products" :key="product.id" :href="`/admin/products/${product.id}/payment-intents`" class="rounded-lg border border-gray-200 p-4 hover:border-brand-300 dark:border-gray-800"><div class="flex items-center justify-between"><span class="font-medium text-gray-900 dark:text-white/90">{{ product.name }}</span><span class="rounded-full bg-green-50 px-2 py-1 text-xs text-green-600">{{ product.status }}</span></div><p class="mt-1 text-sm text-gray-500">{{ product.code }}</p></Link></div><EmptyState v-else title="No active product access" description="Ask an administrator to grant you access to a product." /></div></AdminLayout></template>
